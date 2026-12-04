@@ -8,21 +8,55 @@ que tendra cuando se finalize el proyecto
 
 ### Live
 
-Si quieres puedes ver el funcionamiento de app ingresando en esta [url](http://bayesianas.mauriballes.com).
+Si quieres puedes ver el funcionamiento de app ingresando en esta [url](https://bayesianas.mauriballes.com)
+(tambien disponible en [bayesianas-expertos.pages.dev](https://bayesianas-expertos.pages.dev)).
+
+### Requisitos
+
+- `node` 26.14.0 (LTS), fijado en `.nvmrc`, `.node-version` y en `engines` de `package.json`.
+  Con `nvm` basta ejecutar `nvm use` dentro de la carpeta del proyecto.
+- `npm` (incluido con `node`).
 
 ### Local
 
-Para hacer correr el proyecto, primero necesitas tener instalado `node` y `npm`
-una vez tengas hayas clonado el repositorio, dentro de la carpeta del proyecto debes
+Una vez hayas clonado el repositorio, dentro de la carpeta del proyecto debes
 ejecutar los siguientes comandos:
 
-`npm install && npm run build`
+`npm ci && npm run build`
+
+`npm run build` ejecuta `build.js`, que copia las librerias del navegador desde
+`node_modules` a `src/vendor/` (carpeta ignorada por git).
 
 Para hacer correr el proyecto se debe ejecutar el siguiente comando:
 
 `npm start`
 
-Luego ir a la ruta localhost:3000 y podras ver el proyecto.
+Luego ir a la ruta localhost:3000 y podras ver el proyecto. El puerto se puede
+cambiar con la variable de entorno `PORT`.
+
+### Dependencias
+
+Las librerias se instalan con `npm` (el proyecto ya no usa Bower):
+
+- [AngularJS](https://angularjs.org) y `angular-route` 1.8.3
+- [vis-network](https://visjs.github.io/vis-network/) 10 (version `standalone`, que incluye sus estilos)
+- [Materialize](https://materializecss.com) (`materialize-css` 1.0.0, sin jQuery)
+- [Express](https://expressjs.com) 5 y `serve-static` 2 para el servidor local (`index.js`)
+
+### Deploy
+
+El sitio se despliega en Cloudflare Pages en cada push a `main`, con el comando
+de build `npm run build` y la carpeta `src` como salida.
+
+Tambien se puede construir una imagen de Docker (Node 26 para el build y
+nginx 1.30 para servir `src/`):
+
+```
+docker build -t bayesianas .
+docker run -p 8080:80 bayesianas
+```
+
+Luego ir a la ruta localhost:8080.
 
 ## Licencia
 
