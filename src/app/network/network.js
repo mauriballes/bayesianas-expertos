@@ -106,7 +106,7 @@ function BayesianNetwork(container) {
         var vertDestino = this.grafo.getVertice(vDestino);
         var result = this.grafo.insertarArista(vertOrigen, vertDestino, prob);
         if (result) {
-            this.edges.add({from: vertOrigen.id, to: vertDestino.id, arrows: 'to', label: prob});
+            this.edges.add({from: vertOrigen.id, to: vertDestino.id, arrows: 'to', label: String(prob)});
         }
     };
 
@@ -135,7 +135,7 @@ function BayesianNetwork(container) {
             for (var j = 0; j < aristasVertice.length; j++) {
                 var idOrigen = vertices[i].id;
                 var idDestino = aristasVertice[j].vertice.id;
-                this.edges.add({from: idOrigen, to: idDestino, arrows: 'to', label: aristasVertice[j].prob});
+                this.edges.add({from: idOrigen, to: idDestino, arrows: 'to', label: String(aristasVertice[j].prob)});
             }
         }
     };

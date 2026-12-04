@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
     <!--Estilos de Materializecss-->
-    <link rel="stylesheet" type="text/css" href="/bower_components/materialize/dist/css/materialize.min.css">
+    <link rel="stylesheet" type="text/css" href="/vendor/materialize.min.css">
 
     <!--Mis Modelos-->
     <script type="text/javascript" src="/app/network/models/arista.model.js"></script>
@@ -29,8 +29,8 @@
     <script type="text/javascript" src="/app/network/network.js"></script>
 
     <!--Librerias de Angular-->
-    <script type="text/javascript" src="/bower_components/angular/angular.min.js"></script>
-    <script type="text/javascript" src="/bower_components/angular-route/angular-route.min.js"></script>
+    <script type="text/javascript" src="/vendor/angular.min.js"></script>
+    <script type="text/javascript" src="/vendor/angular-route.min.js"></script>
 
     <!--Angular App Config-->
     <script type="text/javascript" src="/app/app.module.js"></script>
@@ -42,16 +42,14 @@
     <script type="text/javascript" src="/app/inferencia/inferencia.controller.js"></script>
 
     <!--Libreria Vis.js-->
-    <script type="text/javascript" src="/bower_components/vis/dist/vis.min.js"></script>
-    <link rel="stylesheet" type="text/css" href="/bower_components/vis/dist/vis.min.css">
+    <script type="text/javascript" src="/vendor/vis-network.min.js"></script>
 </head>
 <body>
 
 <!--Vistas-->
 <div ng-view></div>
 
-<!--Scripts de jQuery y bootstrap-->
-<script type="text/javascript" src="/bower_components/jquery/dist/jquery.min.js"></script>
-<script type="text/javascript" src="/bower_components/materialize/dist/js/materialize.min.js"></script>
+<!--Scripts de Materializecss-->
+<script type="text/javascript" src="/vendor/materialize.min.js"></script>
 </body>
 </html>

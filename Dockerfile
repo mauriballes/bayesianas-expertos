@@ -1,16 +1,14 @@
 # Builder
-FROM node:10-alpine AS builder
-
-RUN mkdir /app && apk add --no-cache git
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
 COPY . .
 
-RUN npm install && cd src/ && ../node_modules/.bin/bower install --allow-root
+RUN npm ci && npm run build
 
 # Executer
-FROM nginx:1.17.10-alpine
+FROM nginx:1.30-alpine
 
 COPY --from=builder /app/src /usr/share/nginx/html
 

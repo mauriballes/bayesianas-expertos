@@ -1,4 +1,3 @@
-/node-modules
+/node_modules
 /.git
-package-lock.json
-/src/bower-components
+/src/vendor

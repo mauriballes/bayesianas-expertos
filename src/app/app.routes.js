@@ -5,7 +5,10 @@
         .module('app')
         .config(config);
 
-    function config($routeProvider) {
+    function config($locationProvider, $routeProvider) {
+        // AngularJS 1.6+ usa '#!' por defecto; mantener las rutas '#/'
+        $locationProvider.hashPrefix('');
+
         $routeProvider
             .when('/', {
                 templateUrl: 'app/bayesiana/bayesiana.html',
