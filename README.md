@@ -13,7 +13,7 @@ Si quieres puedes ver el funcionamiento de app ingresando en esta [url](https://
 
 ### Requisitos
 
-- `node` 26.14.0 (LTS), fijado en `.nvmrc`, `.node-version` y en `engines` de `package.json`.
+- `node` 26.15.0 (LTS), fijado en `.nvmrc`, `.node-version` y en `engines` de `package.json`.
   Con `nvm` basta ejecutar `nvm use` dentro de la carpeta del proyecto.
 - `npm` (incluido con `node`).
 
